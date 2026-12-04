@@ -5,11 +5,11 @@
 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) 的供应商管理插件。它替换设置里的官方 **Models** 页，直接读写 `llm-pi-ai` 的供应商配置：浏览供应商、显示或更换 API 密钥、管理模型及其高级参数、测试连通性、从端点拉取模型，不用手改 `cordis.patch.yml`。
 
 [![DSH](https://img.shields.io/badge/DSH-0.2.2--rc.1%2B-0f1115)](docs/zh/install.md#环境要求)
-[![Version](https://img.shields.io/github/package-json/v/realchendahuang/dsh-provider-studio?label=version)](https://github.com/realchendahuang/dsh-provider-studio/releases)
-[![CI](https://github.com/realchendahuang/dsh-provider-studio/actions/workflows/check.yml/badge.svg)](https://github.com/realchendahuang/dsh-provider-studio/actions/workflows/check.yml)
+[![Version](https://img.shields.io/github/package-json/v/derekLee999/dsh-provider-studio?label=version)](https://github.com/derekLee999/dsh-provider-studio/releases)
+[![CI](https://github.com/derekLee999/dsh-provider-studio/actions/workflows/check.yml/badge.svg)](https://github.com/derekLee999/dsh-provider-studio/actions/workflows/check.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![GitHub stars](https://img.shields.io/github/stars/realchendahuang/dsh-provider-studio?style=social)](https://github.com/realchendahuang/dsh-provider-studio/stargazers)
-[![Issues](https://img.shields.io/github/issues/realchendahuang/dsh-provider-studio)](https://github.com/realchendahuang/dsh-provider-studio/issues)
+[![GitHub stars](https://img.shields.io/github/stars/derekLee999/dsh-provider-studio?style=social)](https://github.com/derekLee999/dsh-provider-studio/stargazers)
+[![Issues](https://img.shields.io/github/issues/derekLee999/dsh-provider-studio)](https://github.com/derekLee999/dsh-provider-studio/issues)
 
 ![供应商详情](docs/detail.webp)
 
@@ -30,11 +30,11 @@
 需要 DSH 0.2.2-rc.1 及以上，`desktop` 或 `web` profile。
 
 ```bash
-dsh plugin --profile desktop add github:realchendahuang/dsh-provider-studio#v1.3.2
+dsh plugin --profile desktop add github:derekLee999/dsh-provider-studio#v1.3.2
 ```
 
 桌面版也可以走图形界面：**插件 → 添加插件**，粘贴
-`github:realchendahuang/dsh-provider-studio#v1.3.2`，安装后完整退出并重启 DSH。
+`github:derekLee999/dsh-provider-studio#v1.3.2`，安装后完整退出并重启 DSH。
 
 重启后设置里出现「供应商管理」，官方 Models 页消失。
 
@@ -60,7 +60,7 @@ English: [Installation](docs/install.md) · [Usage](docs/usage.md) · [Design](d
 
 ## Star History
 
-[![Star History Chart](https://api.star-history.com/svg?repos=realchendahuang/dsh-provider-studio&type=Date)](https://star-history.com/#realchendahuang/dsh-provider-studio&Date)
+[![Star History Chart](https://api.star-history.com/svg?repos=derekLee999/dsh-provider-studio&type=Date)](https://star-history.com/#derekLee999/dsh-provider-studio&Date)
 
 ## 贡献
 

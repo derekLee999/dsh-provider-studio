@@ -66,7 +66,7 @@ The release title is exactly the tag (`vX.Y.Z`); the CHANGELOG section is the bo
 ## Contributing
 
 ```bash
-git clone https://github.com/realchendahuang/dsh-provider-studio.git
+git clone https://github.com/derekLee999/dsh-provider-studio.git
 cd dsh-provider-studio
 npm ci                 # install from package-lock
 npm run check          # release gate (run npm run build:client first if src/client/ changed)

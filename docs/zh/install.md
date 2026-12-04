@@ -13,7 +13,7 @@
 ## 方式一：桌面端图形界面
 
 1. 侧栏「插件」→ 右上「添加插件」。
-2. 粘贴 `github:realchendahuang/dsh-provider-studio#v1.3.2`（或 `https://github.com/realchendahuang/dsh-provider-studio#v1.3.2`），两者等价。
+2. 粘贴 `github:derekLee999/dsh-provider-studio#v1.3.2`（或 `https://github.com/derekLee999/dsh-provider-studio#v1.3.2`），两者等价。
 3. 「安装源」保持默认 →「安装」→ 装完点「立即启用」→ 完整退出并重启 DSH。
 
 `#v1.3.2` 固定到本次发布；去掉 ref 就跟随 `main` 的最新提交。
@@ -25,10 +25,10 @@
 ## 方式二：GitHub 命令
 
 ```bash
-dsh plugin --profile desktop add github:realchendahuang/dsh-provider-studio#v1.3.2
+dsh plugin --profile desktop add github:derekLee999/dsh-provider-studio#v1.3.2
 ```
 
-- 完整地址等价：`git+https://github.com/realchendahuang/dsh-provider-studio.git#v1.3.2`。
+- 完整地址等价：`git+https://github.com/derekLee999/dsh-provider-studio.git#v1.3.2`。
 - `#v1.3.2` 固定本次发布，`#<commit-sha>` 固定提交；不带 ref 跟随 `main`，可能拿到未发布的改动。
 - pnpm 把仓库拉进 profile 的 `node_modules`，并安装运行依赖 `yaml`、`@deepseek-ai/dsh-typert-protocol`。没有 `prepare` 脚本，安装过程不编译任何东西。
 - `desktop` 换成实际启动的 profile（如 `web`）。
@@ -36,7 +36,7 @@ dsh plugin --profile desktop add github:realchendahuang/dsh-provider-studio#v1.3
 ## 方式三：本地克隆（开发）
 
 ```bash
-git clone https://github.com/realchendahuang/dsh-provider-studio.git ~/code/dsh-provider-studio
+git clone https://github.com/derekLee999/dsh-provider-studio.git ~/code/dsh-provider-studio
 dsh plugin --profile desktop add ~/code/dsh-provider-studio
 ```
 
@@ -74,7 +74,7 @@ dsh plugin --profile desktop why dsh-provider-studio
 
 ```bash
 dsh plugin --profile desktop remove dsh-provider-studio
-dsh plugin --profile desktop add github:realchendahuang/dsh-provider-studio#v1.3.2
+dsh plugin --profile desktop add github:derekLee999/dsh-provider-studio#v1.3.2
 ```
 
 - 本地 link 安装：`git pull` 后按需构建，再重启 DSH。依赖没变时不需要 `npm install`，`src/client/` 没改时不需要 `npm run build:client`。

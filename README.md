@@ -5,11 +5,11 @@
 A provider manager for [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness). It replaces the built-in **Models** settings page and edits the `llm-pi-ai` provider configuration directly: browse providers, reveal or replace API keys, manage models and their advanced parameters, test connectivity, and pull the model list from an endpoint — without hand-editing `cordis.patch.yml`.
 
 [![DSH](https://img.shields.io/badge/DSH-0.2.2--rc.1%2B-0f1115)](docs/install.md#requirements)
-[![Version](https://img.shields.io/github/package-json/v/realchendahuang/dsh-provider-studio?label=version)](https://github.com/realchendahuang/dsh-provider-studio/releases)
-[![CI](https://github.com/realchendahuang/dsh-provider-studio/actions/workflows/check.yml/badge.svg)](https://github.com/realchendahuang/dsh-provider-studio/actions/workflows/check.yml)
+[![Version](https://img.shields.io/github/package-json/v/derekLee999/dsh-provider-studio?label=version)](https://github.com/derekLee999/dsh-provider-studio/releases)
+[![CI](https://github.com/derekLee999/dsh-provider-studio/actions/workflows/check.yml/badge.svg)](https://github.com/derekLee999/dsh-provider-studio/actions/workflows/check.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![GitHub stars](https://img.shields.io/github/stars/realchendahuang/dsh-provider-studio?style=social)](https://github.com/realchendahuang/dsh-provider-studio/stargazers)
-[![Issues](https://img.shields.io/github/issues/realchendahuang/dsh-provider-studio)](https://github.com/realchendahuang/dsh-provider-studio/issues)
+[![GitHub stars](https://img.shields.io/github/stars/derekLee999/dsh-provider-studio?style=social)](https://github.com/derekLee999/dsh-provider-studio/stargazers)
+[![Issues](https://img.shields.io/github/issues/derekLee999/dsh-provider-studio)](https://github.com/derekLee999/dsh-provider-studio/issues)
 
 ![Provider detail page](docs/detail.webp)
 
@@ -30,11 +30,11 @@ The built-in Models page only sees what the settings schema projects: fields the
 Requires DSH 0.2.2-rc.1 or later on a `desktop` or `web` profile.
 
 ```bash
-dsh plugin --profile desktop add github:realchendahuang/dsh-provider-studio#v1.3.2
+dsh plugin --profile desktop add github:derekLee999/dsh-provider-studio#v1.3.2
 ```
 
 Or from the desktop GUI: **Plugins → Add plugin**, paste
-`github:realchendahuang/dsh-provider-studio#v1.3.2`, install, then quit and restart DSH.
+`github:derekLee999/dsh-provider-studio#v1.3.2`, install, then quit and restart DSH.
 
 Settings → **Providers** appears (the plugin list calls it *Provider Studio*), and the official Models page is replaced.
 
@@ -60,7 +60,7 @@ The [usage guide](docs/usage.md) has the rest.
 
 ## Star history
 
-[![Star History Chart](https://api.star-history.com/svg?repos=realchendahuang/dsh-provider-studio&type=Date)](https://star-history.com/#realchendahuang/dsh-provider-studio&Date)
+[![Star History Chart](https://api.star-history.com/svg?repos=derekLee999/dsh-provider-studio&type=Date)](https://star-history.com/#derekLee999/dsh-provider-studio&Date)
 
 ## Contributing
 

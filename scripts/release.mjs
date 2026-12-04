@@ -253,7 +253,7 @@ function publish(args = []) {
   console.log(`\npublished ${tag}`)
   if (!args.includes('--no-npm')) publishToNpm()
   console.log('verify the install path from the tag:')
-  console.log(`  DSH_HOME=$(mktemp -d) dsh plugin --profile web add github:realchendahuang/dsh-provider-studio#${tag}`)
+  console.log(`  DSH_HOME=$(mktemp -d) dsh plugin --profile web add github:derekLee999/dsh-provider-studio#${tag}`)
 }
 
 // ------------------------------------------------------------------------ npm

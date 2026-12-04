@@ -12,7 +12,7 @@
 ## Option A — desktop GUI
 
 1. Sidebar → **Plugins** → **Add plugin**.
-2. Paste the spec `github:realchendahuang/dsh-provider-studio#v1.3.2`. The `github:` shorthand and `https://github.com/realchendahuang/dsh-provider-studio#v1.3.2` are equivalent; a trailing `#<ref>` pins a tag or commit.
+2. Paste the spec `github:derekLee999/dsh-provider-studio#v1.3.2`. The `github:` shorthand and `https://github.com/derekLee999/dsh-provider-studio#v1.3.2` are equivalent; a trailing `#<ref>` pins a tag or commit.
 3. Leave **Install source** at its default. It only selects the npm registry used for package lookups and dependency downloads — the source code itself still comes from GitHub.
 4. **Install**, then **Enable now**, then quit DSH completely and start it again.
 
@@ -30,7 +30,7 @@ Supported input forms in the dialog:
 ## Option B — CLI from GitHub
 
 ```bash
-dsh plugin --profile desktop add github:realchendahuang/dsh-provider-studio#v1.3.2
+dsh plugin --profile desktop add github:derekLee999/dsh-provider-studio#v1.3.2
 ```
 
 - `--profile` must match the profile you run: `desktop` for the desktop app, `web` for `dsh web`.
@@ -40,7 +40,7 @@ dsh plugin --profile desktop add github:realchendahuang/dsh-provider-studio#v1.3
 ## Option C — clone locally (development)
 
 ```bash
-git clone https://github.com/realchendahuang/dsh-provider-studio.git ~/code/dsh-provider-studio
+git clone https://github.com/derekLee999/dsh-provider-studio.git ~/code/dsh-provider-studio
 dsh plugin --profile desktop add ~/code/dsh-provider-studio
 ```
 
@@ -64,7 +64,7 @@ A new or updated Host entry (`index.js`) only loads when DSH starts. Refreshing 
 
   ```bash
   dsh plugin --profile desktop remove dsh-provider-studio
-  dsh plugin --profile desktop add github:realchendahuang/dsh-provider-studio#v1.3.2
+  dsh plugin --profile desktop add github:derekLee999/dsh-provider-studio#v1.3.2
   ```
 
 - **Local link install:** `git pull`, rebuild when `src/client/` changed, restart DSH.

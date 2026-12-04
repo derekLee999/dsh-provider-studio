@@ -79,10 +79,10 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/realchendahuang/dsh-provider-studio.git"
+    "url": "git+https://github.com/derekLee999/dsh-provider-studio.git"
   },
-  "homepage": "https://github.com/realchendahuang/dsh-provider-studio#readme",
+  "homepage": "https://github.com/derekLee999/dsh-provider-studio#readme",
   "bugs": {
-    "url": "https://github.com/realchendahuang/dsh-provider-studio/issues"
+    "url": "https://github.com/derekLee999/dsh-provider-studio/issues"
   }
 }
