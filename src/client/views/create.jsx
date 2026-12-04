@@ -3,7 +3,10 @@ import React from 'react'
 import { Icon } from '../ui-icons.jsx'
 import { Alert, Field, ProviderMark, Spinner } from '../components/ui.jsx'
 import { SelectMenu } from '../components/menu.jsx'
+import { ModelDetailFields, ModelInputField, ModelAdvancedFields } from './model-fields.jsx'
 import { anthropicBaseHint, protoOption } from '../lib/format.js'
+import { buildModel, readModelForm } from '../lib/model-form.js'
+import { readCompat, readReasoning, writeCompat } from '../fields.js'
 import { errorText } from '../lib/errors.js'
 
 // ---------------------------------------------------------------------------
@@ -16,30 +19,43 @@ const EMPTY_CREATE = {
   api: 'openai-completions',
   baseURL: '',
   apiKey: '',
-  modelId: '',
 }
 
 /** Select value that flips the model field back to free text. */
 const MANUAL_MODEL = '__manual__'
 
 export function CreateForm({ protocols, t, call, onCancel, onSubmit, busy, initial }) {
-  const [form, setForm] = React.useState(() => ({
-    ...EMPTY_CREATE,
-    ...(initial !== null && typeof initial === 'object' ? initial : {}),
-  }))
+  const preset = initial !== null && typeof initial === 'object' ? initial : null
+  const [form, setForm] = React.useState(() => ({ ...EMPTY_CREATE, ...(preset || {}) }))
   const [error, setError] = React.useState('')
+  // A provider cannot be created without a model entry, so the first model's
+  // own fields are declared here — the same editor the model dialog uses —
+  // instead of being written as a bare id and patched afterwards.
+  const [modelForm, setModelForm] = React.useState(() => readModelForm({
+    id: preset !== null && typeof preset.modelId === 'string' ? preset.modelId : '',
+  }))
+  const [thinking, setThinking] = React.useState(() => readReasoning({}))
+  const [compat, setCompat] = React.useState(() => readCompat(undefined, form.api))
+  // Open by default: with nothing declared the fold is two rows tall, and these
+  // are exactly the fields a new route has no installed catalog to answer for.
+  const [advancedOpen, setAdvancedOpen] = React.useState(true)
   // Models the endpoint reported for the values currently typed in. Empty
   // keeps the field a plain text input, so a provider created without a key
   // (or against an endpoint that lists nothing) still works by hand.
   const [endpointModels, setEndpointModels] = React.useState([])
   const [reading, setReading] = React.useState(false)
-  const preset = initial !== null && typeof initial === 'object' ? initial : null
   const heading = preset !== null && preset.displayName ? preset.displayName : t('newProvider')
   const set = (patch) => {
     setForm((current) => ({ ...current, ...patch }))
     setError('')
     // A different endpoint or key makes a fetched list meaningless.
     if ('baseURL' in patch || 'api' in patch || 'apiKey' in patch) setEndpointModels([])
+    // A protocol change must not carry switches the new protocol refuses.
+    if ('api' in patch) setCompat((rows) => readCompat(writeCompat(rows), patch.api))
+  }
+  const setModel = (next) => {
+    setModelForm(next)
+    setError('')
   }
 
   const readEndpoint = async () => {
@@ -75,8 +91,13 @@ export function CreateForm({ protocols, t, call, onCancel, onSubmit, busy, initi
       setError(t('needBaseURL'))
       return
     }
-    if (!form.modelId.trim()) {
+    if (!modelForm.id.trim()) {
       setError(t('needFirstModel'))
+      return
+    }
+    const built = buildModel({}, modelForm, thinking, compat)
+    if (built.error !== undefined) {
+      setError(t(built.error))
       return
     }
     try {
@@ -86,13 +107,7 @@ export function CreateForm({ protocols, t, call, onCancel, onSubmit, busy, initi
         api: form.api,
         baseURL: form.baseURL.trim(),
         apiKey: form.apiKey,
-        models: [
-          {
-            id: form.modelId.trim(),
-            name: form.displayName.trim() || form.modelId.trim(),
-            input: ['text'],
-          },
-        ],
+        models: [built.model],
       })
     } catch (err) {
       setError(errorText(err, t))
@@ -162,8 +177,14 @@ export function CreateForm({ protocols, t, call, onCancel, onSubmit, busy, initi
                 onChange={(event) => set({ apiKey: event.target.value })}
               />
             </Field>
+          </div>
+
+          <div className="dpp-fieldHead">
+            <span className="dpp-fieldLabel dpp-fieldLabelInline">{t('firstModel')}</span>
+          </div>
+          <div className="dpp-formGrid">
             <Field
-              label={t('firstModel')}
+              label={t('modelId')}
               wide
               hint={endpointModels.length > 0 ? `${endpointModels.length} ${t('modelCount')}` : undefined}
             >
@@ -171,9 +192,9 @@ export function CreateForm({ protocols, t, call, onCancel, onSubmit, busy, initi
                 <div className="dpp-inlineField">
                   <input
                     className="dpp-input dpp-inputMono"
-                    value={form.modelId}
+                    value={modelForm.id}
                     placeholder="deepseek-v4.1-flash"
-                    onChange={(event) => set({ modelId: event.target.value })}
+                    onChange={(event) => setModel({ ...modelForm, id: event.target.value })}
                     onKeyDown={(event) => { if (event.key === 'Enter') void submit() }}
                   />
                   <button
@@ -189,8 +210,8 @@ export function CreateForm({ protocols, t, call, onCancel, onSubmit, busy, initi
                 </div>
               ) : (
                 <SelectMenu
-                  value={form.modelId}
-                  ariaLabel={t('firstModel')}
+                  value={modelForm.id}
+                  ariaLabel={t('modelId')}
                   placeholder={t('pickFirstModel')}
                   options={endpointModels
                     .map((model) => ({ value: model.id, label: model.id }))
@@ -200,12 +221,29 @@ export function CreateForm({ protocols, t, call, onCancel, onSubmit, busy, initi
                       setEndpointModels([])
                       return
                     }
-                    set({ modelId: next })
+                    setModel({ ...modelForm, id: next })
                   }}
                 />
               )}
             </Field>
+            <ModelDetailFields t={t} form={modelForm} onChange={setModel} />
           </div>
+          <ModelInputField
+            t={t}
+            input={modelForm.input}
+            onChange={(input) => setModel({ ...modelForm, input })}
+          />
+          <ModelAdvancedFields
+            t={t}
+            api={form.api}
+            thinking={thinking}
+            onThinking={setThinking}
+            compat={compat}
+            onCompat={setCompat}
+            open={advancedOpen}
+            onToggle={() => setAdvancedOpen((value) => !value)}
+            thinkingHint={t('thinkingHint')}
+          />
           {error !== '' ? <Alert kind="err" text={error} /> : null}
         </div>
         <footer className="dpp-cardFoot">

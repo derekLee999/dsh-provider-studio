@@ -1,80 +1,35 @@
 /** Add/edit one model: id, limits, input formats and advanced knobs. */
 import React from 'react'
-import { Icon } from '../ui-icons.jsx'
 import { Modal } from '../components/modal.jsx'
 import { Alert, Field } from '../components/ui.jsx'
-import { ThinkingEditor, CompatEditor } from './editors.jsx'
-import { parseNumber } from '../lib/format.js'
-import {
-  readReasoning,
-  applyReasoning,
-  readCompat,
-  writeCompat,
-  reasoningProblem,
-} from '../fields.js'
+import { ModelDetailFields, ModelInputField, ModelAdvancedFields } from './model-fields.jsx'
+import { buildModel, readModelForm } from '../lib/model-form.js'
+import { readReasoning, readCompat } from '../fields.js'
 
 export function ModelDialog({ t, model, api, showAdvanced, onSave, onCancel }) {
-  const initial = {
-    id: model.id || '',
-    name: model.name || '',
-    contextWindow: model.contextWindow === undefined || model.contextWindow === null ? '' : String(model.contextWindow),
-    maxTokens: model.maxTokens === undefined || model.maxTokens === null ? '' : String(model.maxTokens),
-    input: Array.isArray(model.input) && model.input.length > 0 ? model.input : ['text'],
-  }
-  const [form, setForm] = React.useState(initial)
+  const [form, setForm] = React.useState(() => readModelForm(model))
   const [thinking, setThinking] = React.useState(() => readReasoning(model))
   const [compat, setCompat] = React.useState(() => readCompat(model.compat, api))
   const [advancedOpen, setAdvancedOpen] = React.useState(() => (
     readCompat(model.compat, api).length > 0 || readReasoning(model).mode !== 'inherit'
   ))
   const [error, setError] = React.useState('')
-  const set = (patch) => setForm((previous) => ({ ...previous, ...patch }))
-  const toggleInput = (kind) => setForm((previous) => ({
-    ...previous,
-    input: previous.input.includes(kind)
-      ? previous.input.filter((item) => item !== kind)
-      : previous.input.concat([kind]),
-  }))
 
   const submit = () => {
-    const id = form.id.trim()
-    if (!id) {
-      setError(t('needModelId'))
+    const built = buildModel(model, form, thinking, compat, { showAdvanced })
+    if (built.error !== undefined) {
+      setError(t(built.error))
       return
     }
-    const problem = reasoningProblem(thinking)
-    if (problem !== '') {
-      setError(t(problem))
-      return
-    }
-    const contextWindow = parseNumber(form.contextWindow)
-    const maxTokens = parseNumber(form.maxTokens)
-    const next = { ...model, id }
-    next.name = form.name.trim()
-    if (next.name === '') delete next.name
-    if (contextWindow === undefined) delete next.contextWindow
-    else next.contextWindow = contextWindow
-    if (maxTokens === undefined) delete next.maxTokens
-    else next.maxTokens = maxTokens
-    if (form.input.length > 0) next.input = form.input
-    else delete next.input
-    const withThinking = showAdvanced ? applyReasoning(next, thinking) : next
-    if (showAdvanced) {
-      const declared = writeCompat(compat)
-      if (declared === undefined) delete withThinking.compat
-      else withThinking.compat = declared
-    }
-    onSave(withThinking)
+    onSave(built.model)
   }
 
   const reset = () => {
-    setForm(initial)
+    setForm(readModelForm(model))
     setThinking(readReasoning(model))
     setCompat(readCompat(model.compat, api))
     setError('')
   }
-
-  const declared = (thinking.mode === 'inherit' ? 0 : 1) + (compat.length > 0 ? 1 : 0)
 
   return (
     <Modal
@@ -103,88 +58,28 @@ export function ModelDialog({ t, model, api, showAdvanced, onSave, onCancel }) {
             value={form.id}
             autoFocus
             placeholder="model-id"
-            onChange={(event) => { set({ id: event.target.value }); setError('') }}
+            onChange={(event) => { setForm({ ...form, id: event.target.value }); setError('') }}
             onKeyDown={(event) => { if (event.key === 'Enter') submit() }}
           />
         </Field>
-        <Field label={t('modelName')} wide>
-          <input
-            className="dpp-input"
-            value={form.name}
-            placeholder={t('modelName')}
-            onChange={(event) => set({ name: event.target.value })}
-          />
-        </Field>
-        <Field label={t('contextWindow')}>
-          <input
-            className="dpp-input dpp-inputMono"
-            inputMode="numeric"
-            value={form.contextWindow}
-            placeholder="131072"
-            onChange={(event) => set({ contextWindow: event.target.value })}
-          />
-        </Field>
-        <Field label={t('maxTokens')}>
-          <input
-            className="dpp-input dpp-inputMono"
-            inputMode="numeric"
-            value={form.maxTokens}
-            placeholder="8192"
-            onChange={(event) => set({ maxTokens: event.target.value })}
-          />
-        </Field>
+        <ModelDetailFields t={t} form={form} onChange={setForm} />
       </div>
-      <div className="dpp-field">
-        <span className="dpp-fieldLabel">{t('modelInputs')}</span>
-        <div className="dpp-chipRow">
-          {[
-            { kind: 'text', label: t('inputText') },
-            { kind: 'image', label: t('inputImage') },
-          ].map((item) => {
-            const on = form.input.includes(item.kind)
-            return (
-              <button
-                key={item.kind}
-                type="button"
-                className={`dpp-chip${on ? ' is-on' : ''}`}
-                aria-pressed={on}
-                onClick={() => toggleInput(item.kind)}
-              >
-                {on ? <Icon name="check" size={12} strokeWidth={2.6} /> : null}
-                {item.label}
-              </button>
-            )
-          })}
-        </div>
-      </div>
+      <ModelInputField
+        t={t}
+        input={form.input}
+        onChange={(input) => setForm({ ...form, input })}
+      />
       {showAdvanced ? (
-        <div className="dpp-modelAdvanced">
-          <button
-            type="button"
-            className="dpp-advToggle"
-            aria-expanded={advancedOpen}
-            onClick={() => setAdvancedOpen((value) => !value)}
-          >
-            <Icon name={advancedOpen ? 'chevron-down' : 'chevron-right'} size={13} />
-            {t('advanced')}
-            {declared !== 0 ? <span className="dpp-badge">{declared}</span> : null}
-          </button>
-          {advancedOpen ? (
-            <div className="dpp-advPanel">
-              <div className="dpp-field">
-                <span className="dpp-fieldLabel">
-                  <Icon name="sparkles" size={13} className="dpp-fieldIcon" />
-                  {t('thinking')}
-                </span>
-                <ThinkingEditor t={t} state={thinking} onChange={setThinking} />
-              </div>
-              <div className="dpp-field">
-                <span className="dpp-fieldLabel">{t('compat')}</span>
-                <CompatEditor t={t} api={api} rows={compat} onChange={setCompat} />
-              </div>
-            </div>
-          ) : null}
-        </div>
+        <ModelAdvancedFields
+          t={t}
+          api={api}
+          thinking={thinking}
+          onThinking={setThinking}
+          compat={compat}
+          onCompat={setCompat}
+          open={advancedOpen}
+          onToggle={() => setAdvancedOpen((value) => !value)}
+        />
       ) : null}
       {error !== '' ? <Alert kind="err" text={error} /> : null}
     </Modal>

@@ -20,7 +20,12 @@ Settings → **Providers** (listed as **Provider Studio** on the Plugins page). 
    - **Protocol** — OpenAI-compatible (`/chat/completions`), OpenAI Responses (`/responses`), or Anthropic Messages (`/v1/messages`).
    - **Base URL** — for OpenAI-style protocols include `/v1` (`https://api.openai.com/v1`); for Anthropic use the **root** (`https://api.anthropic.com`) because the client appends `/v1/messages`. A trailing `/v1` on Anthropic is flagged under the field.
    - **API key** — may stay empty and be filled in later; needed for **Discover models** in this step.
-   - **First model ID** — type it, or click **Discover models** and pick from the endpoint's list (manual entry still works when discovery fails).
+   - **First model** — a new provider needs one model entry, and its fields are declared here with the same editors the model dialog uses later:
+     - **Model ID** — type it, or click **Read models** and pick from the endpoint's list (manual entry still works when discovery fails).
+     - **Name** — optional; blank keeps the model ID (or the built-in catalog's name).
+     - **Context** / **Max output** — optional positive integers; blank lets pi-ai's catalog or the route defaults decide.
+     - **Input formats** — a new model is text-only; turn on **Image** to declare vision support.
+     - **Advanced** (open by default) — **Thinking** tiers and **Compatibility** switches, described under [Model advanced parameters](#model-advanced-parameters).
 4. Click **Create**; the new provider's detail page opens.
 
 | | |
