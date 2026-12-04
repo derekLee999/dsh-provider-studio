@@ -30,11 +30,11 @@
 需要 DSH 0.2.2-rc.1 及以上，`desktop` 或 `web` profile。
 
 ```bash
-dsh plugin --profile desktop add github:realchendahuang/dsh-provider-studio#v1.3.1
+dsh plugin --profile desktop add github:realchendahuang/dsh-provider-studio#v1.3.2
 ```
 
 桌面版也可以走图形界面：**插件 → 添加插件**，粘贴
-`github:realchendahuang/dsh-provider-studio#v1.3.1`，安装后完整退出并重启 DSH。
+`github:realchendahuang/dsh-provider-studio#v1.3.2`，安装后完整退出并重启 DSH。
 
 重启后设置里出现「供应商管理」，官方 Models 页消失。
 
