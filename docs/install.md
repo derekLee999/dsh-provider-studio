@@ -12,7 +12,7 @@
 ## Option A — desktop GUI
 
 1. Sidebar → **Plugins** → **Add plugin**.
-2. Paste the spec `github:derekLee999/dsh-provider-studio#v1.3.2`. The `github:` shorthand and `https://github.com/derekLee999/dsh-provider-studio#v1.3.2` are equivalent; a trailing `#<ref>` pins a tag or commit.
+2. Paste the spec `github:derekLee999/dsh-provider-studio#v1.3.3`. The `github:` shorthand and `https://github.com/derekLee999/dsh-provider-studio#v1.3.3` are equivalent; a trailing `#<ref>` pins a tag or commit.
 3. Leave **Install source** at its default. It only selects the npm registry used for package lookups and dependency downloads — the source code itself still comes from GitHub.
 4. **Install**, then **Enable now**, then quit DSH completely and start it again.
 
@@ -23,18 +23,18 @@ Supported input forms in the dialog:
 | Spec | Resolved as |
 |---|---|
 | `dsh-provider-studio` (with optional `@version`) | npm registry package |
-| `github:owner/repo#v1.3.2`, `git+https://…`, `https://github.com/owner/repo` | Git repository |
+| `github:owner/repo#v1.3.3`, `git+https://…`, `https://github.com/owner/repo` | Git repository |
 | `/absolute/path/to/checkout` (also `file:` / `link:`) | local directory (relative paths are rejected) |
 | `https://…/package.tgz` or `/absolute/path.tgz` | tarball |
 
 ## Option B — CLI from GitHub
 
 ```bash
-dsh plugin --profile desktop add github:derekLee999/dsh-provider-studio#v1.3.2
+dsh plugin --profile desktop add github:derekLee999/dsh-provider-studio#v1.3.3
 ```
 
 - `--profile` must match the profile you run: `desktop` for the desktop app, `web` for `dsh web`.
-- Prefer the tag: `#v1.3.2` pins this release, `#<commit-sha>` pins a commit, and no ref follows `main`.
+- Prefer the tag: `#v1.3.3` pins this release, `#<commit-sha>` pins a commit, and no ref follows `main`.
 - pnpm clones the repository into the profile's `node_modules` and installs runtime dependencies (`yaml`, `@deepseek-ai/dsh-typert-protocol`). There is no `prepare` script, so nothing is built during install.
 
 ## Option C — clone locally (development)
@@ -64,7 +64,7 @@ A new or updated Host entry (`index.js`) only loads when DSH starts. Refreshing 
 
   ```bash
   dsh plugin --profile desktop remove dsh-provider-studio
-  dsh plugin --profile desktop add github:derekLee999/dsh-provider-studio#v1.3.2
+  dsh plugin --profile desktop add github:derekLee999/dsh-provider-studio#v1.3.3
   ```
 
 - **Local link install:** `git pull`, rebuild when `src/client/` changed, restart DSH.

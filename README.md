@@ -30,11 +30,11 @@ The built-in Models page only sees what the settings schema projects: fields the
 Requires DSH 0.2.2-rc.1 or later on a `desktop` or `web` profile.
 
 ```bash
-dsh plugin --profile desktop add github:derekLee999/dsh-provider-studio#v1.3.2
+dsh plugin --profile desktop add github:derekLee999/dsh-provider-studio#v1.3.3
 ```
 
 Or from the desktop GUI: **Plugins → Add plugin**, paste
-`github:derekLee999/dsh-provider-studio#v1.3.2`, install, then quit and restart DSH.
+`github:derekLee999/dsh-provider-studio#v1.3.3`, install, then quit and restart DSH.
 
 Settings → **Providers** appears (the plugin list calls it *Provider Studio*), and the official Models page is replaced.
 
