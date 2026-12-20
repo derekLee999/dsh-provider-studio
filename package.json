@@ -16,7 +16,7 @@
     "cordis"
   ],
   "engines": {
-    "dsh": ">=0.2.2-rc.1 <0.3.0-0"
+    "dsh": ">=0.3.0-rc.2 <0.4.0-0"
   },
   "type": "module",
   "exports": {
@@ -56,7 +56,7 @@
     }
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": ">=4.0.5 <5.0.0"
+    "@deepseek-ai/cordis": ">=4.2.0 <5.0.0"
   },
   "peerDependenciesMeta": {
     "@deepseek-ai/cordis": {
@@ -74,7 +74,7 @@
     "test:coverage": "node scripts/coverage.mjs"
   },
   "dependencies": {
-    "@deepseek-ai/dsh-typert-protocol": "^0.2.1-rc.5 || ^0.2.2-rc.1",
+    "@deepseek-ai/dsh-typert-protocol": "^0.3.0-rc.2",
     "yaml": "^2.9.1"
   },
   "repository": {
